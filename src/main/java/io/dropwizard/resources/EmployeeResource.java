@@ -46,7 +46,6 @@ public class EmployeeResource {
     public Response createEmployee(Employee employee) throws URISyntaxException {
         Set<ConstraintViolation<Employee>> violations = validator.validate(employee);
 
-        Optional<Employee> foundEmployee = employeeService.getEmployeeById(employee.getId());
         if (!violations.isEmpty()) {
             ArrayList<String> validationMessages = new ArrayList<>();
             for (ConstraintViolation<Employee> violation : violations) {
@@ -56,10 +55,34 @@ public class EmployeeResource {
             return Response.status(Response.Status.BAD_REQUEST).entity(validationMessages).build();
         }
 
+        Optional<Employee> foundEmployee = employeeService.getEmployeeById(employee.getId());
         if (foundEmployee.isPresent()) {
             employeeService.updateEmployee(employee.getId(), employee);
             return Response.created(new URI("/employees/" + employee.getId()))
                     .build();
+        } else {
+            return Response.status(Response.Status.NOT_FOUND).build();
+        }
+    }
+
+    @PUT
+    @Path("/{id}")
+    public Response updateEmployee(@PathParam("id") int id, Employee employee) {
+        Set<ConstraintViolation<Employee>> violations = validator.validate(employee);
+
+        if (!violations.isEmpty()) {
+            ArrayList<String> validationMessages = new ArrayList<>();
+            for (ConstraintViolation<Employee> violation : violations) {
+                validationMessages.add(
+                        violation.getPropertyPath().toString() + ": " + violation.getMessage());
+            }
+            return Response.status(Response.Status.BAD_REQUEST).entity(validationMessages).build();
+        }
+
+        Optional<Employee> existingEmployee = employeeService.getEmployeeById(id);
+        if (existingEmployee.isPresent()) {
+            employeeService.updateEmployee(id, employee);
+            return Response.ok().build();
         } else {
             return Response.status(Response.Status.NOT_FOUND).build();
         }

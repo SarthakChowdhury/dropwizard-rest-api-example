@@ -2,33 +2,31 @@ package io.dropwizard.db;
 
 import io.dropwizard.api.Employee;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
 public class EmployeeRepositoryImpl implements EmployeeRepository {
 
-    private final List<Employee> employees = new ArrayList<>();
+    private final EmployeeDAO employeeDAO;
 
-    {
-        employees.add(new Employee(1, "Lokesh", "Gupta", "test1@gmail.com"));
-        employees.add(new Employee(2, "John", "Gruber", "test2@gmail.com"));
-        employees.add(new Employee(3, "Melcum", "Marshal", "test3@gmail.com"));
+    public EmployeeRepositoryImpl(EmployeeDAO employeeDAO) {
+        this.employeeDAO = employeeDAO;
     }
 
     @Override
     public List<Employee> findAll() {
-        return new ArrayList<>(employees);
+        return employeeDAO.findAll();
     }
 
     @Override
     public Optional<Employee> findById(int id) {
-        return employees.stream().filter(e -> e.getId() == id).findFirst();
+        return employeeDAO.findById(id);
     }
 
     @Override
     public Employee save(Employee employee) {
-        employees.add(employee);
+        int newId = employeeDAO.insert(employee);
+        employee.setId(newId);
         return employee;
     }
 
@@ -36,13 +34,12 @@ public class EmployeeRepositoryImpl implements EmployeeRepository {
     public void update(int id, Employee employee) {
         Optional<Employee> existingEmployee = findById(id);
         if (existingEmployee.isPresent()) {
-            employees.remove(existingEmployee.get());
-            employees.add(employee);
+            employeeDAO.update(employee);
         }
     }
 
     @Override
     public void deleteById(int id) {
-        employees.removeIf(e -> e.getId() == id);
+        employeeDAO.delete(id);
     }
 }

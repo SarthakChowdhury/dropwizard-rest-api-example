@@ -2,7 +2,10 @@ package io.dropwizard;
 
 import io.dropwizard.core.Configuration;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import io.dropwizard.db.DataSourceFactory;
+import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.NotNull;
 
 public class DropwizardExampleConfiguration extends Configuration {
     @NotEmpty
@@ -10,6 +13,10 @@ public class DropwizardExampleConfiguration extends Configuration {
 
     @NotEmpty
     private String defaultName = "Stranger";
+
+    @Valid
+    @NotNull
+    private DataSourceFactory database = new DataSourceFactory();
 
     @JsonProperty
     public String getTemplate() {
@@ -29,5 +36,15 @@ public class DropwizardExampleConfiguration extends Configuration {
     @JsonProperty
     public void setDefaultName(String name) {
         this.defaultName = name;
+    }
+
+    @JsonProperty
+    public DataSourceFactory getDataSourceFactory() {
+        return database;
+    }
+
+    @JsonProperty
+    public void setDataSourceFactory(DataSourceFactory factory) {
+        this.database = factory;
     }
 }
