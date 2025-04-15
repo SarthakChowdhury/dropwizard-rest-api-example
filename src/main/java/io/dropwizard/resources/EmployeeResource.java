@@ -44,38 +44,27 @@ public class EmployeeResource {
 
     @POST
     public Response createEmployee(Employee employee) throws URISyntaxException {
-        Set<ConstraintViolation<Employee>> violations = validator.validate(employee);
-
-        if (!violations.isEmpty()) {
-            ArrayList<String> validationMessages = new ArrayList<>();
-            for (ConstraintViolation<Employee> violation : violations) {
-                validationMessages.add(
-                        violation.getPropertyPath().toString() + ": " + violation.getMessage());
-            }
+        ArrayList<String> validationMessages = validateEmployee(employee);
+        if (validationMessages.isEmpty()) {
             return Response.status(Response.Status.BAD_REQUEST).entity(validationMessages).build();
         }
 
         Optional<Employee> foundEmployee = employeeService.getEmployeeById(employee.getId());
-        if (foundEmployee.isPresent()) {
-            employeeService.updateEmployee(employee.getId(), employee);
-            return Response.created(new URI("/employees/" + employee.getId()))
-                    .build();
+        if (foundEmployee.isEmpty()) {
+            Employee createdEmployee = employeeService.createEmployee(employee);
+            return Response.created(new URI("/employees/" + createdEmployee.getId())).build();
         } else {
-            return Response.status(Response.Status.NOT_FOUND).build();
+            return Response.status(Response.Status.CONFLICT)
+                    .entity("Employee with ID " + employee.getId() + " already exist")
+                    .build();
         }
     }
 
     @PUT
     @Path("/{id}")
     public Response updateEmployee(@PathParam("id") int id, Employee employee) {
-        Set<ConstraintViolation<Employee>> violations = validator.validate(employee);
-
-        if (!violations.isEmpty()) {
-            ArrayList<String> validationMessages = new ArrayList<>();
-            for (ConstraintViolation<Employee> violation : violations) {
-                validationMessages.add(
-                        violation.getPropertyPath().toString() + ": " + violation.getMessage());
-            }
+        ArrayList<String> validationMessages = validateEmployee(employee);
+        if (validationMessages.isEmpty()) {
             return Response.status(Response.Status.BAD_REQUEST).entity(validationMessages).build();
         }
 
@@ -98,5 +87,14 @@ public class EmployeeResource {
         } else {
             return Response.status(Response.Status.NOT_FOUND).build();
         }
+    }
+
+    private ArrayList<String> validateEmployee(Employee employee) {
+        Set<ConstraintViolation<Employee>> violations = validator.validate(employee);
+        ArrayList<String> validationMessages = new ArrayList<>();
+        for (ConstraintViolation<Employee> violation : violations) {
+            validationMessages.add(violation.getPropertyPath().toString() + ": " + violation.getMessage());
+        }
+        return validationMessages;
     }
 }
