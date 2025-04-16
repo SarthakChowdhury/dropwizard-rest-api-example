@@ -26,8 +26,8 @@ public class EmployeeService {
         return repository.save(employee);
     }
 
-    public void updateEmployee(int id, Employee employee) {
-        repository.update(id, employee);
+    public void updateEmployee(Employee employee) {
+        repository.update(employee);
     }
 
     public void deleteEmployee(int id) {

@@ -13,7 +13,7 @@ public interface EmployeeRepository {
 
     Employee save(Employee employee);
 
-    void update(int id, Employee employee);
+    void update(Employee employee);
 
     void deleteById(int id);
 }

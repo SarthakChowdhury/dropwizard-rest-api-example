@@ -38,12 +38,12 @@ public class DropwizardExampleConfiguration extends Configuration {
         this.defaultName = name;
     }
 
-    @JsonProperty
+    @JsonProperty("database")
     public DataSourceFactory getDataSourceFactory() {
         return database;
     }
 
-    @JsonProperty
+    @JsonProperty("database")
     public void setDataSourceFactory(DataSourceFactory factory) {
         this.database = factory;
     }

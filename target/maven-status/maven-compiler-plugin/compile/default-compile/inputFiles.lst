@@ -3,6 +3,7 @@
 /Users/gkassym/code/dropwizard-example/src/main/java/io/dropwizard/api/Employee.java
 /Users/gkassym/code/dropwizard-example/src/main/java/io/dropwizard/api/Saying.java
 /Users/gkassym/code/dropwizard-example/src/main/java/io/dropwizard/core/EmployeeService.java
+/Users/gkassym/code/dropwizard-example/src/main/java/io/dropwizard/db/EmployeeDAO.java
 /Users/gkassym/code/dropwizard-example/src/main/java/io/dropwizard/db/EmployeeRepository.java
 /Users/gkassym/code/dropwizard-example/src/main/java/io/dropwizard/db/EmployeeRepositoryImpl.java
 /Users/gkassym/code/dropwizard-example/src/main/java/io/dropwizard/health/TemplateHealthCheck.java

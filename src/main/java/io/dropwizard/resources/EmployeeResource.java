@@ -8,8 +8,6 @@ import jakarta.ws.rs.*;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
 
-import java.net.URI;
-import java.net.URISyntaxException;
 import java.util.ArrayList;
 import java.util.Optional;
 import java.util.Set;
@@ -43,34 +41,28 @@ public class EmployeeResource {
     }
 
     @POST
-    public Response createEmployee(Employee employee) throws URISyntaxException {
+    public Response createEmployee(Employee employee) {
         ArrayList<String> validationMessages = validateEmployee(employee);
-        if (validationMessages.isEmpty()) {
+        if (!validationMessages.isEmpty()) {
             return Response.status(Response.Status.BAD_REQUEST).entity(validationMessages).build();
         }
 
-        Optional<Employee> foundEmployee = employeeService.getEmployeeById(employee.getId());
-        if (foundEmployee.isEmpty()) {
-            Employee createdEmployee = employeeService.createEmployee(employee);
-            return Response.created(new URI("/employees/" + createdEmployee.getId())).build();
-        } else {
-            return Response.status(Response.Status.CONFLICT)
-                    .entity("Employee with ID " + employee.getId() + " already exist")
-                    .build();
-        }
+        Employee createdEmployee = employeeService.createEmployee(employee);
+        return Response.status(Response.Status.CREATED).entity(createdEmployee).build();
     }
 
     @PUT
     @Path("/{id}")
     public Response updateEmployee(@PathParam("id") int id, Employee employee) {
         ArrayList<String> validationMessages = validateEmployee(employee);
-        if (validationMessages.isEmpty()) {
+        if (!validationMessages.isEmpty()) {
             return Response.status(Response.Status.BAD_REQUEST).entity(validationMessages).build();
         }
 
         Optional<Employee> existingEmployee = employeeService.getEmployeeById(id);
         if (existingEmployee.isPresent()) {
-            employeeService.updateEmployee(id, employee);
+            employee.setId(id); // Ensure the ID is set for the update
+            employeeService.updateEmployee(employee);
             return Response.ok().build();
         } else {
             return Response.status(Response.Status.NOT_FOUND).build();

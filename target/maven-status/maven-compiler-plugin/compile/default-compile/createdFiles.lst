@@ -2,6 +2,7 @@ io/dropwizard/db/EmployeeRepository.class
 io/dropwizard/health/TemplateHealthCheck.class
 io/dropwizard/resources/HelloWorldResource.class
 io/dropwizard/api/Employee.class
+io/dropwizard/db/EmployeeDAO.class
 io/dropwizard/DropwizardExampleConfiguration.class
 io/dropwizard/resources/EmployeeResource.class
 io/dropwizard/DropwizardExampleApplication.class
