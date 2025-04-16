@@ -1,0 +1,17 @@
+version: '3.9'
+
+services:
+  database:
+    image: mysql
+    container_name: mysql-database
+    restart: always
+    ports:
+      - "3306:3306"
+    environment:
+      MYSQL_DATABASE: mysql-database
+      MYSQL_ROOT_PASSWORD: rootpass
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+volumes:
+  mysql_data:
