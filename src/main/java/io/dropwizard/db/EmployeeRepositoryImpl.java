@@ -1,15 +1,11 @@
 package io.dropwizard.db;
 
 import io.dropwizard.api.Employee;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 
 import java.util.List;
 import java.util.Optional;
 
 public class EmployeeRepositoryImpl implements EmployeeRepository {
-
-    private Logger logger = LoggerFactory.getLogger(EmployeeRepositoryImpl.class);
 
     private final EmployeeDAO employeeDAO;
 
@@ -35,13 +31,12 @@ public class EmployeeRepositoryImpl implements EmployeeRepository {
     }
 
     @Override
-    public void update(Employee employee) {
-        logger.info("Updating employee with {}", employee);
-        employeeDAO.update(employee);
+    public boolean update(Employee employee) {
+        return employeeDAO.update(employee) > 0;
     }
 
     @Override
-    public void deleteById(int id) {
-        employeeDAO.delete(id);
+    public boolean deleteById(int id) {
+        return employeeDAO.delete(id) > 0;
     }
 }

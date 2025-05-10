@@ -59,23 +59,24 @@ public class EmployeeResource {
             return Response.status(Response.Status.BAD_REQUEST).entity(validationMessages).build();
         }
 
-        Optional<Employee> existingEmployee = employeeService.getEmployeeById(id);
-        if (existingEmployee.isPresent()) {
-            employee.setId(id); // Ensure the ID is set for the update
-            employeeService.updateEmployee(employee);
-            return Response.ok().build();
+        employee.setId(id); // Ensure the ID is set for the update
+        boolean isUpdated = employeeService.updateEmployee(employee);
+
+        if (isUpdated) {
+            return Response.noContent().build();
         } else {
-            return Response.status(Response.Status.NOT_FOUND).build();
+            return Response.status(Response.Status.NOT_FOUND)
+                    .entity("Employee with ID " + id + " not found.")
+                    .build();
         }
     }
 
     @DELETE
     @Path("/{id}")
     public Response deleteEmployee(@PathParam("id") int id) {
-        Optional<Employee> employee = employeeService.getEmployeeById(id);
-        if (employee.isPresent()) {
-            employeeService.deleteEmployee(id);
-            return Response.ok().build();
+        boolean isDeleted = employeeService.deleteEmployee(id);
+        if (isDeleted) {
+            return Response.noContent().build();
         } else {
             return Response.status(Response.Status.NOT_FOUND).build();
         }

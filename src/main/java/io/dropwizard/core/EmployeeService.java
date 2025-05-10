@@ -26,11 +26,11 @@ public class EmployeeService {
         return repository.save(employee);
     }
 
-    public void updateEmployee(Employee employee) {
-        repository.update(employee);
+    public boolean updateEmployee(Employee employee) {
+        return repository.update(employee);
     }
 
-    public void deleteEmployee(int id) {
-        repository.deleteById(id);
+    public boolean deleteEmployee(int id) {
+        return repository.deleteById(id);
     }
 }
