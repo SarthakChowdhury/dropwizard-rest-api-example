@@ -1,11 +1,9 @@
 /Users/gkassym/code/dropwizard-example/src/main/java/io/dropwizard/DropwizardExampleApplication.java
 /Users/gkassym/code/dropwizard-example/src/main/java/io/dropwizard/DropwizardExampleConfiguration.java
 /Users/gkassym/code/dropwizard-example/src/main/java/io/dropwizard/api/Employee.java
-/Users/gkassym/code/dropwizard-example/src/main/java/io/dropwizard/api/Saying.java
 /Users/gkassym/code/dropwizard-example/src/main/java/io/dropwizard/core/EmployeeService.java
 /Users/gkassym/code/dropwizard-example/src/main/java/io/dropwizard/db/EmployeeDAO.java
 /Users/gkassym/code/dropwizard-example/src/main/java/io/dropwizard/db/EmployeeRepository.java
 /Users/gkassym/code/dropwizard-example/src/main/java/io/dropwizard/db/EmployeeRepositoryImpl.java
 /Users/gkassym/code/dropwizard-example/src/main/java/io/dropwizard/health/TemplateHealthCheck.java
 /Users/gkassym/code/dropwizard-example/src/main/java/io/dropwizard/resources/EmployeeResource.java
-/Users/gkassym/code/dropwizard-example/src/main/java/io/dropwizard/resources/HelloWorldResource.java

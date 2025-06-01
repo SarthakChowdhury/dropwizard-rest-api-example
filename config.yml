@@ -4,9 +4,6 @@ logging:
   loggers:
     io.dropwizard: DEBUG
 
-template: Hello, %s!
-defaultName: Stranger
-
 database:
   driverClass: com.mysql.cj.jdbc.Driver
   user: root

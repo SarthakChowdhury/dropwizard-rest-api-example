@@ -1,36 +1,38 @@
 package io.dropwizard.core;
 
 import io.dropwizard.api.Employee;
-import io.dropwizard.db.EmployeeRepositoryImpl;
+import io.dropwizard.db.EmployeeDAO;
 
 import java.util.List;
 import java.util.Optional;
 
 public class EmployeeService {
 
-    private final EmployeeRepositoryImpl repository;
+    private final EmployeeDAO employeeDAO;
 
-    public EmployeeService(EmployeeRepositoryImpl repository) {
-        this.repository = repository;
+    public EmployeeService(EmployeeDAO employeeDAO) {
+        this.employeeDAO = employeeDAO;
     }
 
     public List<Employee> getAllEmployees() {
-        return repository.findAll();
+        return employeeDAO.findAll();
     }
 
     public Optional<Employee> getEmployeeById(int id) {
-        return repository.findById(id);
+        return employeeDAO.findById(id);
     }
 
     public Employee createEmployee(Employee employee) {
-        return repository.save(employee);
+        int newId = employeeDAO.insert(employee);
+        employee.setId(newId);
+        return employee;
     }
 
     public boolean updateEmployee(Employee employee) {
-        return repository.update(employee);
+        return employeeDAO.update(employee) > 0;
     }
 
     public boolean deleteEmployee(int id) {
-        return repository.deleteById(id);
+        return employeeDAO.delete(id) > 0;
     }
 }
