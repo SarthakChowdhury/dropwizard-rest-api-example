@@ -1,9 +1,7 @@
-/Users/gkassym/code/dropwizard-example/src/main/java/io/dropwizard/DropwizardExampleApplication.java
-/Users/gkassym/code/dropwizard-example/src/main/java/io/dropwizard/DropwizardExampleConfiguration.java
-/Users/gkassym/code/dropwizard-example/src/main/java/io/dropwizard/api/Employee.java
-/Users/gkassym/code/dropwizard-example/src/main/java/io/dropwizard/core/EmployeeService.java
-/Users/gkassym/code/dropwizard-example/src/main/java/io/dropwizard/db/EmployeeDAO.java
-/Users/gkassym/code/dropwizard-example/src/main/java/io/dropwizard/db/EmployeeRepository.java
-/Users/gkassym/code/dropwizard-example/src/main/java/io/dropwizard/db/EmployeeRepositoryImpl.java
-/Users/gkassym/code/dropwizard-example/src/main/java/io/dropwizard/health/TemplateHealthCheck.java
-/Users/gkassym/code/dropwizard-example/src/main/java/io/dropwizard/resources/EmployeeResource.java
+C:\Users\sarth\IdeaProjects\dropwizard-rest-api-example\src\main\java\io\dropwizard\api\Employee.java
+C:\Users\sarth\IdeaProjects\dropwizard-rest-api-example\src\main\java\io\dropwizard\core\EmployeeService.java
+C:\Users\sarth\IdeaProjects\dropwizard-rest-api-example\src\main\java\io\dropwizard\db\EmployeeDAO.java
+C:\Users\sarth\IdeaProjects\dropwizard-rest-api-example\src\main\java\io\dropwizard\DropwizardExampleApplication.java
+C:\Users\sarth\IdeaProjects\dropwizard-rest-api-example\src\main\java\io\dropwizard\DropwizardExampleConfiguration.java
+C:\Users\sarth\IdeaProjects\dropwizard-rest-api-example\src\main\java\io\dropwizard\health\EmployeeHealthCheck.java
+C:\Users\sarth\IdeaProjects\dropwizard-rest-api-example\src\main\java\io\dropwizard\resources\EmployeeResource.java

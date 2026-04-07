@@ -1,9 +1,7 @@
-io/dropwizard/db/EmployeeRepository.class
-io/dropwizard/health/TemplateHealthCheck.class
-io/dropwizard/api/Employee.class
-io/dropwizard/db/EmployeeDAO.class
-io/dropwizard/DropwizardExampleConfiguration.class
-io/dropwizard/resources/EmployeeResource.class
-io/dropwizard/DropwizardExampleApplication.class
-io/dropwizard/core/EmployeeService.class
-io/dropwizard/db/EmployeeRepositoryImpl.class
+io\dropwizard\health\EmployeeHealthCheck.class
+io\dropwizard\api\Employee.class
+io\dropwizard\db\EmployeeDAO.class
+io\dropwizard\DropwizardExampleConfiguration.class
+io\dropwizard\core\EmployeeService.class
+io\dropwizard\resources\EmployeeResource.class
+io\dropwizard\DropwizardExampleApplication.class
